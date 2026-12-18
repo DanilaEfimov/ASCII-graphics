@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Lab — Water Particle Animation</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#111a27;--panel2:#152235;--line:#26384d;--text:#e8f1fb;--muted:#9aadc2;--cyan:#19bfe8;--blue:#477cff;--green:#73daca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12304a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:48px 24px 80px}.hero{padding:42px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#122438ee,#101724ee);position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.045em;margin:14px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.orb{position:absolute;width:210px;height:210px;border-radius:50%;right:7%;top:20px;background:radial-gradient(circle at 35% 30%,#b5f7ff,#19bfe8 35%,#1261a3 68%,#0b1930);box-shadow:0 0 70px #19bfe855;opacity:.8}
+@media(max-width:650px){.orb{width:100px;height:100px;right:18px;top:24px;opacity:.45}.hero{padding:28px 22px}}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:#c5d8e9;font-size:.8rem;background:#0b1420}
+section{margin-top:30px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),#0e1621)}section h2{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.02em}section .intro{color:var(--muted);margin:0 0 22px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:15px 0;border-top:1px solid #223247}.num{width:32px;height:32px;border-radius:10px;background:#102d40;color:var(--cyan);display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums}.step p{margin:0}.step strong{color:#f4f8fc}.note,.settings{margin:12px 0 4px;padding:13px 16px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:#0b1c2a;color:#c5d8e9}.settings{border-left-color:var(--blue);background:#101b30}.settings b{color:#dceaff}.kbd,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#a8eaff;background:#08121e;border:1px solid #20354a;border-radius:6px;padding:2px 6px;font-size:.92em}.settings ul{margin:7px 0 0;padding-left:20px}.footer{margin-top:28px;padding:20px 4px;color:var(--muted);text-align:center}.check{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="eyebrow">Blender · Practical lab</div>
+  <h1>Water Particle<br>Animation</h1>
+  <p>A step-by-step guide to creating an animated particle system, turning particles into water droplets, and adding color and lighting.</p>
+  <div class="meta"><span class="pill">Beginner friendly</span><span class="pill">Particle system</span><span class="pill">Water effect</span></div>
+</header>
+
+<section>
+  <h2>01 / Scene setup</h2><p class="intro">Create the basic objects and prepare an emitter.</p>
+  <div class="step"><span class="num">01</span><div><p><strong>Install and launch Blender.</strong> Open a new General project.</p></div></div>
+  <div class="step"><span class="num">02</span><div><p>Remove the default cube: select it and press <code>X</code>, then confirm.</p></div></div>
+  <div class="step"><span class="num">03</span><div><p>Add a plane: <code>Shift + A</code> → Mesh → Plane.</p><div class="note">To scale the plane, press <code>S</code>, enter a scale value, then press <code>Enter</code>. For example: <code>S</code> → <code>5</code> → <code>Enter</code>.</div></div></div>
+  <div class="step"><span class="num">04</span><div><p>Add a UV Sphere: <code>Shift + A</code> → Mesh → UV Sphere. This sphere will be the particle emitter in this example.</p></div></div>
+  <div class="step"><span class="num">05</span><div><p>Move the sphere upward along the Z axis: <code>G</code> → <code>Z</code> → enter a height → <code>Enter</code>.</p></div></div>
+</section>
+
+<section>
+  <h2>02 / Particle system</h2><p class="intro">Add a particle system to the emitter and configure particle emission.</p>
+  <div class="step"><span class="num">06</span><div><p>Select the emitter sphere.</p></div></div>
+  <div class="step"><span class="num">07</span><div><p>Open <strong>Particle Properties</strong> in the Properties editor (usually on the right).</p></div></div>
+  <div class="step"><span class="num">08</span><div><p>Click <strong>+</strong> to add a particle system to the selected object.</p></div></div>
+  <div class="step"><span class="num">09</span><div><p>Set the emission parameters. Example values:</p><div class="settings"><ul><li>Number: <b>1000</b></li><li>Seed: <b>1</b></li><li>Frame Start: <b>1</b></li><li>End: <b>200</b></li><li>Lifetime: <b>100</b></li></ul></div></div></div>
+  <div class="step"><span class="num">10</span><div><p>In <strong>Emission → Source</strong>, set <strong>Emit From</strong> to <strong>Volume</strong>.</p></div></div>
+</section>
+
+<section>
+  <h2>03 / Particle physics</h2><p class="intro">Set the initial motion and let gravity affect the particles.</p>
+  <div class="step"><span class="num">11</span><div><p>In the particle system's <strong>Physics</strong> settings, choose <strong>Newtonian</strong> physics.</p></div></div>
+  <div class="step"><span class="num">12</span><div><p>In <strong>Velocity</strong>, use these example values:</p><div class="settings"><ul><li>Normal: <b>2</b></li><li>Gravity: <b>On</b> (default)</li></ul></div></div></div>
+</section>
+
+<section>
+  <h2>04 / Turn particles into droplets</h2><p class="intro">Use a small 3D object as the visual instance for each particle.</p>
+  <div class="step"><span class="num">13</span><div><p>In <strong>Particle Properties → Render</strong>, change <strong>Render As</strong> to <strong>Object</strong>.</p></div></div>
+  <div class="step"><span class="num">14</span><div><p>Add another UV Sphere. This will be the <strong>particle instance object</strong> — the small droplet model copied for every particle.</p></div></div>
+  <div class="step"><span class="num">15</span><div><p>Scale the new sphere down to the desired droplet size. Move it away from the main scene so that the original object does not distract from the animation. Example: <code>G</code> → <code>X</code> → <code>5</code> → <code>Enter</code>.</p></div></div>
+  <div class="step"><span class="num">16</span><div><p>Select the emitter sphere again. In <strong>Particle Properties → Render → Instance Object</strong>, choose the small sphere created in the previous step.</p></div></div>
+  <div class="step"><span class="num">17</span><div><p>Adjust the instance settings. Example values:</p><div class="settings"><ul><li>Scale: <b>0.05</b></li><li>Scale Randomness: <b>0.2</b></li></ul></div></div></div>
+  <div class="note"><strong>Check the result:</strong> press <code>Space</code> to play the animation. If the particles seem invisible, the instance object may be too small. Increase its scale slightly.</div>
+</section>
+
+<section>
+  <h2>05 / Droplet color</h2><p class="intro">Assign a blue material to the particle instance object, not to the emitter.</p>
+  <div class="step"><span class="num">18</span><div><p>Select the small particle instance sphere.</p></div></div>
+  <div class="step"><span class="num">19</span><div><p>Open <strong>Material Properties</strong> and click <strong>New</strong>.</p></div></div>
+  <div class="step"><span class="num">20</span><div><p>Under <strong>Principled BSDF → Base Color</strong>, set a water-blue color. Example HEX: <code>#19BFE8</code>.</p></div></div>
+  <div class="step"><span class="num">21</span><div><p>Optionally adjust the material:</p><div class="settings"><ul><li>Roughness: <b>0.15</b></li><li>Metallic: <b>0</b> (default)</li></ul></div></div></div>
+  <div class="step"><span class="num">22</span><div><p>Switch the viewport to <strong>Material Preview</strong>: press <code>Z</code>, then choose <strong>Material Preview</strong>.</p></div></div>
+  <div class="note">Press <code>Space</code> to preview the colored particle animation.</div>
+</section>
+
+<section>
+  <h2>06 / Lighting</h2><p class="intro">Add area lighting and a colored point light to give the droplets more depth.</p>
+  <div class="step"><span class="num">23</span><div><p>Add an Area Light: <code>Shift + A</code> → Light → Area.</p></div></div>
+  <div class="step"><span class="num">24</span><div><p>Move the light into position. Example: <code>G</code> → <code>Z</code> → <code>5</code> → <code>Enter</code>.</p></div></div>
+  <div class="step"><span class="num">25</span><div><p>Select the Area Light and set example values in Light Properties:</p><div class="settings"><ul><li>Power: <b>1000 W</b></li><li>Shape: <b>Disk</b></li><li>Size: <b>5 m</b></li></ul></div></div></div>
+  <div class="step"><span class="num">26</span><div><p>Add a Point Light: <code>Shift + A</code> → Light → Point.</p></div></div>
+  <div class="step"><span class="num">27</span><div><p>Move it near the emitter or droplets. Use <code>G</code>, an axis key (<code>X</code>, <code>Y</code>, or <code>Z</code>), and a distance.</p></div></div>
+  <div class="step"><span class="num">28</span><div><p>Set example Point Light values:</p><div class="settings"><ul><li>Power: <b>300 W</b></li><li>Color: <b>#19BFE8</b> (blue)</li></ul></div></div></div>
+</section>
+
+<section>
+  <h2>07 / Fountain motion</h2><p class="intro">Increase the upward velocity and introduce a little variation.</p>
+  <div class="step"><span class="num">29</span><div><p>Select the emitter and open <strong>Particle Properties → Velocity</strong>.</p></div></div>
+  <div class="step"><span class="num">30</span><div><p>Set these example velocity values:</p><div class="settings"><ul><li>Normal: <b>5</b></li><li>Tangent: <b>0</b></li><li>Randomize: <b>0.3</b></li><li>Object Aligned Z: <b>0</b></li></ul></div></div></div>
+  <div class="step"><span class="num">31</span><div><p>In the particle system's <strong>Physics</strong> settings, keep <strong>Newtonian</strong> physics. If the panel exposes the following parameters, use:</p><div class="settings"><ul><li>Mass: <b>1 kg</b> (leave at default)</li><li>Brownian: <b>0</b></li></ul></div></div></div>
+  <div class="step"><span class="num">32</span><div><p>Switch to <strong>Rendered</strong> viewport shading to inspect the actual scene lights. Press <code>Z</code>, then choose <strong>Rendered</strong>.</p></div></div>
+  <div class="note">The exact names and availability of particle settings can differ between Blender versions. Use the settings that are present in your version; do not look for a Size field if your Physics panel shows Mass instead. Droplet size is controlled by the instance scale in the Render settings.</div>
+</section>
+
+<section>
+  <h2>08 / Finish</h2><p class="intro">Preview and save your work.</p>
+  <div class="step"><span class="num">✓</span><div><p><strong>Play the animation:</strong> press <code>Space</code>. Check that the droplets are visible, colored, and moving as expected.</p></div></div>
+  <div class="step"><span class="num">✓</span><div><p><strong>Save the project:</strong> press <code>Ctrl + S</code>. Save a copy of the <code>.blend</code> file before making major changes.</p></div></div>
+  <div class="step"><span class="num">✓</span><div><p class="check">Done — the water particle animation is ready for further refinement and rendering.</p></div></div>
+</section>
+<footer class="footer">BLENDER LAB NOTES · WATER PARTICLE ANIMATION</footer>
+</main>
+</body>
+</html>

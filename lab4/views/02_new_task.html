@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniPool — Новая задача</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#172b3a;font:14px Inter,Arial,sans-serif}.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#fff;border-right:1px solid #e5ebef;padding:26px 18px;flex-shrink:0}.brand{font-size:21px;font-weight:700;margin:0 0 38px 10px}.brand span{color:#2192ca}
+.caption{font-size:10px;font-weight:700;letter-spacing:1px;color:#9aa6af;margin:25px 10px 10px}nav a{display:block;text-decoration:none;color:#647481;padding:12px;border-radius:8px;margin:3px 0;font-size:13px}nav a.active{background:#eaf5fb;color:#147fb4;font-weight:600}
+.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid #e5ebef;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.sub{color:#81909b;font-size:12px;line-height:1.6}
+.content{max-width:1220px;margin:auto;padding:34px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}h1{font-size:26px;margin:0 0 7px}h2{font-size:15px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{background:#fff;border:1px solid #e7edf1;border-radius:12px;padding:22px}
+.steps{display:flex;gap:15px;margin:22px 0}.step{flex:1;border-top:3px solid #dfe7ec;padding-top:10px;color:#8996a0;font-size:11px}.step.active{border-color:#2192ca;color:#147fb4}
+.field{margin:17px 0}.field label{display:block;font-size:11px;font-weight:600;margin-bottom:8px;color:#536572}.input{width:100%;border:1px solid #dfe7ec;border-radius:8px;padding:12px;background:#fff;color:#435461;font:12px Inter,Arial}
+.hint{font-size:10px;color:#91a0aa;margin-top:6px}.upload{border:1px dashed #cbd9e1;border-radius:10px;padding:34px;text-align:center;color:#71808c;font-size:12px;background:#fafcfd}
+.btn{display:inline-block;text-decoration:none;border:1px solid #dce5ea;background:#fff;color:#405361;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:600}.primary{background:#2192ca;border-color:#2192ca;color:#fff}
+.notice{padding:14px;background:#eef7fc;color:#39738e;border-radius:9px;font-size:11px;line-height:1.6;margin:18px 0}
+@media(max-width:800px){.sidebar{width:190px}.content{padding:22px}}@media(max-width:620px){.sidebar{display:none}.grid{grid-template-columns:1fr}.content{padding:18px}.head{align-items:flex-start;flex-direction:column;gap:12px}}
+</style></head>
+<body><div class="app"><aside class="sidebar"><div class="brand">Uni<span>Pool</span></div><div class="caption">РАБОЧЕЕ ПРОСТРАНСТВО</div><nav>
+<a href="01_overview.html">Обзор</a><a class="active" href="02_new_task.html">Новая задача</a><a href="04_my_tasks.html">Мои задачи</a><a href="06_my_resources.html">Мои ресурсы</a><a href="07_connect_computer.html">Подключить компьютер</a><a href="09_pool_monitoring.html">Мониторинг пула</a>
+</nav></aside><main class="main"><header class="topbar"><span class="sub">UniPool / Новая задача</span><span class="sub">Заказчик　●</span></header>
+<section class="content"><div class="head"><div><h1>Новая задача</h1><div class="sub">Укажите параметры вычислений и загрузите входные данные.</div></div><a class="btn" href="01_overview.html">← Назад</a></div>
+<div class="steps"><div class="step active">1. Параметры</div><div class="step">2. Проверка</div><div class="step">3. Запуск</div></div>
+<div class="grid"><div class="card"><h2>Основная информация</h2>
+<div class="field"><label>Название задачи</label><input class="input" value="Расчёт теплопроводности"></div>
+<div class="field"><label>Описание</label><textarea class="input" rows="4">Численное моделирование температурного поля.</textarea></div>
+<div class="field"><label>Тип вычислений</label><select class="input"><option>CPU — параллельные вычисления</option><option>Последовательные вычисления</option></select></div>
+<h2 style="margin-top:26px">Входные данные</h2><div class="upload">＋<br><br>Перетащите файлы сюда или выберите на компьютере<div class="hint">До 2 ГБ · ZIP, CSV, TXT, DAT</div></div>
+</div><div class="card"><h2>Требования к ресурсам</h2>
+<div class="field"><label>Количество ядер CPU</label><input class="input" value="8"></div>
+<div class="field"><label>Оперативная память</label><select class="input"><option>16 ГБ</option><option>8 ГБ</option><option>32 ГБ</option></select></div>
+<div class="field"><label>Предельное время выполнения</label><select class="input"><option>4 часа</option><option>8 часов</option><option>24 часа</option></select></div>
+<div class="field"><label>Приоритет</label><select class="input"><option>Обычный</option><option>Повышенный</option></select></div>
+<div class="notice">Оценка доступности ресурсов будет выполнена перед запуском. Фактическое время ожидания зависит от загрузки пула.</div>
+<a class="btn primary" href="03_review_launch.html">Продолжить →</a></div></div>
+</section></main></div></body></html>

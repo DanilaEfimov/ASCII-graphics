@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="shape" x2="1" y2="1">
+      <stop stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff4d8d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="18" fill="url(#bg)"/>
+  <path d="M400 112 L538 250 L400 388 L262 250 Z" fill="url(#shape)"/>
+  <text x="400" y="445" fill="#aab7ca" font-family="sans-serif" font-size="18" text-anchor="middle">DIAMOND STATE · PREVIEW</text>
+</svg>

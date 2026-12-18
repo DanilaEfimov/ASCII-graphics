@@ -1,0 +1,94 @@
+steps:
+
+section 'objects'
+1. download blender program
+2. run blender
+3. remove cube from the scene (select + X)
+4. add a plane (shift + A -> Mesh -> plane)
+note: you can scale it using "S + move + enter"
+5. add a UV sphere (shift + A -> Mesh -> UVSphere)
+note: we need any object used as emiter
+6. move sphere by z-axis (G -> Z -> <height:integer>)
+
+section 'particle system'
+7. select a sphere (or other object you picked)
+8. select 'particles' menu item (on the right side of the interface)
+9. click '+' button to add particle system for the object (UVSphere)
+10. set the emission settings
+note: for example:
+number: 1000
+seed: 1
+frame start: 1.0
+end: 200.0
+lifetime: 100.0
+11. set 'Volume' emiting source (emission -> source -> emit from)
+
+section 'physics'
+12. set the physics setting
+note: recomended settings
+physics type: newtonian
+normal velocity: 2
+gravity: on (by default)
+
+section 'render'
+13. select 'object' option in 'render' -> 'render as' menu
+14. add a UVSphere (or another)
+note: this is a particle object
+15. scale the sphere (fit it to the drop size)
+16. move the sphere out of the scene
+note: use "G + X + 5 + enter" e.g.
+17. select a UVSphere (or another object) which was added as an emiter
+18. choose the 'render' -> 'instance object' option and pick the particle object you have add
+note: in the 'render' menu you can also set update settings to make animation better:
+scale: 0.05
+scale randomness: 0.2
+
+Great! click space to see the animation!
+
+note: if you dont see the particles try to scale the particle object.
+
+pretty:
+
+section 'color'
+1. select the particle object
+2. go to the 'material properties' menu and cilck 'new' button
+3. change the base color setting (#19BFE8 for water drops e.g.)
+note: you can also chage these:
+roughness: 0.15
+metalllic: 0 (by default)
+4. change viewport to material preview "Z" -> 'material'
+
+click space to see the color animation!
+
+section 'light'
+5. add light source (shift + A -> light -> area)
+6. move the light source whenever you want (G -> Z -> 5 e.g.)
+7. select the light source and change the settings
+note: example:
+power: 1000w
+shape: disk
+size: 5m
+8. add another point light source (shift + A -> light -> point)
+9. move the light source to the emiter object (G -> <axis in [X, Y, Z]> -> <distance>)
+10. change point light settings
+note: example settings:
+power: 300w
+color: #19BFE8 (for water)
+
+section 'physics'
+11. select the emiter object and go to the 'particle properties' -> 'velocity' menu
+12. change the settings
+note: example settings:
+normal: 5
+tangent: 0
+randomize: 0.3
+object aligned Z: 0
+13. go to the 'physics' menu and change the settings
+note: example settings:
+physics type: newtonian
+size/mass: 1
+brownian: 0
+14. change viewpotr to 'renderer' preview "Z" -> 'material'
+
+Done! Click the space button to see the animation!
+Dont forget to save the scene by ctrl + S!

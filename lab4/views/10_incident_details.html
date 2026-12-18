@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UniPool — Детали инцидента</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#172b3a;font:14px Inter,Arial,sans-serif}.app{display:flex;min-height:100vh}.sidebar{width:240px;background:#fff;border-right:1px solid #e5ebef;padding:26px 18px;flex-shrink:0}.brand{font-size:21px;font-weight:700;margin:0 0 38px 10px}.brand span{color:#2192ca}.caption{font-size:10px;font-weight:700;color:#9aa6af;margin:25px 10px 10px}nav a{display:block;text-decoration:none;color:#647481;padding:12px;border-radius:8px;margin:3px 0;font-size:13px}nav a.active{background:#eaf5fb;color:#147fb4;font-weight:600}.main{flex:1;min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid #e5ebef;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.sub{color:#81909b;font-size:12px;line-height:1.6}.content{max-width:1220px;margin:auto;padding:34px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}h1{font-size:26px;margin:6px 0}h2{font-size:15px;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{background:#fff;border:1px solid #e7edf1;border-radius:12px;padding:22px;margin-bottom:17px}.badge{display:inline-block;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:600}.red{background:#fff0ef;color:#c64e4e}.kv{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eef2f4;font-size:12px}.muted{color:#87949e}.notice{padding:15px 17px;border-radius:9px;background:#fff1ef;color:#a94a43;font-size:12px;line-height:1.6;margin:18px 0}.btn{display:inline-block;text-decoration:none;border:1px solid #dce5ea;background:#fff;color:#405361;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:600}.primary{background:#2192ca;border-color:#2192ca;color:#fff}.input{width:100%;border:1px solid #dfe7ec;border-radius:8px;padding:12px;background:#fff;color:#435461;font:12px Inter,Arial}table{width:100%;border-collapse:collapse;font-size:12px}td{padding:13px 5px;border-bottom:1px solid #eef2f4}
+@media(max-width:800px){.sidebar{width:190px}.content{padding:22px}}@media(max-width:620px){.sidebar{display:none}.grid{grid-template-columns:1fr}.content{padding:18px}.head{align-items:flex-start;flex-direction:column;gap:12px}}
+</style></head><body><div class="app"><aside class="sidebar"><div class="brand">Uni<span>Pool</span></div><div class="caption">РАБОЧЕЕ ПРОСТРАНСТВО</div><nav><a href="01_overview.html">Обзор</a><a href="02_new_task.html">Новая задача</a><a href="04_my_tasks.html">Мои задачи</a><a href="06_my_resources.html">Мои ресурсы</a><a href="07_connect_computer.html">Подключить компьютер</a><a class="active" href="09_pool_monitoring.html">Мониторинг пула</a></nav></aside>
+<main class="main"><header class="topbar"><span class="sub">UniPool / Мониторинг пула / INC-0042</span><span class="sub">Администратор　●</span></header><section class="content">
+<div class="head"><div><div class="sub">Мониторинг пула / INC-0042</div><h1>Перегрев процессора на node-07</h1><div class="sub">Обнаружен 30 ноября 2026, 10:34 · Узел node-07</div></div><span class="badge red">Критический</span></div>
+<div class="notice"><b>Требуется внимание.</b> Температура процессора превысила допустимый порог. Узел автоматически исключён из распределения новых задач.</div>
+<div class="grid"><div class="card"><h2>Информация об узле</h2>
+<div class="kv"><span class="muted">Имя узла</span><b>node-07</b></div>
+<div class="kv"><span class="muted">Владелец</span><b>Иванов И. И.</b></div>
+<div class="kv"><span class="muted">CPU</span><b>Intel Xeon · 16 ядер</b></div>
+<div class="kv"><span class="muted">Температура CPU</span><b style="color:#c64e4e">96 °C</b></div>
+<div class="kv"><span class="muted">Статус узла</span><b>Изолирован</b></div>
+<h2 style="margin-top:25px">Действия администратора</h2>
+<a class="btn primary" href="#">Подтвердить изоляцию</a> <a class="btn" href="#">Закрыть инцидент</a>
+</div>
+<div class="card"><h2>Хронология событий</h2>
+<div class="kv"><span>Температура достигла 96 °C</span><span class="muted">10:34:12</span></div>
+<div class="kv"><span>Получено предупреждение от агента</span><span class="muted">10:33:48</span></div>
+<div class="kv"><span>Узел исключён из планировщика</span><span class="muted">10:34:15</span></div>
+<div class="kv"><span>Ожидается проверка администратора</span><span class="muted">Сейчас</span></div>
+<h2 style="margin-top:25px">Комментарий</h2>
+<textarea class="input" rows="4" placeholder="Добавить комментарий к инциденту..."></textarea>
+<a class="btn" style="margin-top:10px" href="#">Добавить комментарий</a>
+</div></div>
+</section></main></div></body></html>

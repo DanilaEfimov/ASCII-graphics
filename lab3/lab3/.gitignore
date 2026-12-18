@@ -1,0 +1,19 @@
+# Build
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt/
+/cmake_install.cmake/
+/Makefile
+
+# IDE
+.idea/
+.vscode/
+*.user
+
+# Local automation
+/auto_commit.sh
+
+# OS
+.DS_Store
+Thumbs.db

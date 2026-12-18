@@ -1,45 +1,61 @@
-# Segment Rotation
+# Лабораторная работа № 2. Вывод движущихся изображений
 
-A C++17 application that visualizes a line segment rotating around a fixed point using SFML.
+Консольное меню с 14 заданиями. Каждое задание запрашивает параметры в консоли
+(в квадратных скобках показано значение по умолчанию, достаточно нажать Enter),
+затем открывает окно SDL2 с анимацией. Выход из анимации: `ESC` или закрытие окна.
 
-## Requirements
+## Сборка
 
-- C++17 compiler
-- CMake 3.16 or later
-- SFML 2.x
-
-If SFML is not installed, the CMake configuration downloads SFML 2.6.1 using `FetchContent` (an internet connection is required).
-
-## Build and Run
+Требуется компилятор с поддержкой C++17 и CMake 3.16+. SDL2 берётся из системы,
+а если его нет, CMake сам скачивает и собирает его с GitHub (нужен интернет и git).
 
 ```bash
+# Debian / Ubuntu
+sudo apt install build-essential cmake libsdl2-dev
+
 cmake -S . -B build
-cmake --build build -j
-./build/lab2_rotation
+cmake --build build
+./build/lab2
 ```
 
-## Usage
+Windows (vcpkg): `vcpkg install sdl2`, затем
+`cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=<vcpkg>/scripts/buildsystems/vcpkg.cmake`.
 
-At startup, enter:
+## Структура
 
-1. The coordinates of the first endpoint (`x1 y1`).
-2. The coordinates of the second endpoint (`x2 y2`).
-3. The rotation center (`cx cy`).
-4. The angular velocity in degrees per second.
+| Файл | Содержание |
+|------|------------|
+| `src/main.cpp` | меню |
+| `src/common.hpp/.cpp` | окно SDL2, примитивы (линия, окружность, диск, пружина), интегратор РК4 |
+| `src/tasks.hpp` | общие вспомогательные функции, объявления заданий |
+| `src/kinematics.cpp` | задания 1, 2, 3, 6, 7, 13 |
+| `src/oscillations.cpp` | задания 4, 5, 8, 11 |
+| `src/rolling.cpp` | задания 9, 10, 12, 14 |
 
-Coordinates are specified in pixels relative to the top-left corner of the window. Press `Esc` or close the window to exit.
+## Задания и принятые модели
 
-## Implementation
+Координаты вводятся в пикселях, начало слева внизу, ось y вверх.
 
-Both endpoints are rotated around the specified center using the 2D rotation matrix. The animation uses the elapsed frame time (`delta time`), so the angular velocity is independent of the frame rate.
-
-## Project Structure
-
-```text
-.
-├── CMakeLists.txt
-├── README.md
-├── .gitignore
-└── src/
-    └── main.cpp
-```
+1. Вращение отрезка вокруг заданной точки с угловой скоростью (град/с).
+2. Вращение треугольника вокруг центроида.
+3. Падение шарика, отскок с коэффициентом `k`; остановка при высоте отскока
+   меньше `h` либо по ESC.
+4. Математический маятник. Решается нелинейное уравнение
+   `φ'' = -(g/L) sin φ` методом Рунге-Кутты 4-го порядка. Шарик отпускается
+   без начальной скорости. В заголовке окна указан период малых колебаний.
+5. Груз на пружине: `x(t) = h·cos(ωt)`, `ω = √(C/m)`, равновесное удлинение `mg/C`.
+6. Снаряд без сопротивления воздуха. Значения `V a` вводятся в консоли в цикле,
+   выход по `q` или пустой строке (ESC действует, пока идёт анимация).
+   В заголовке окна указаны дальность, высота и время полёта.
+7. Шарик в прямоугольнике, абсолютно упругие стенки.
+8. Шарик между двумя пружинами, РК4. Равновесие в положении `q = r + l1`.
+9. Цилиндр (сплошной, `I = mR²/2`) катится без проскальзывания, ускорение
+   `a = g·sinα / (1 + I/(mR²))`. Расстояние задаётся вдоль плоскости.
+   Расчёт заканчивается, когда центр достигает высоты `R` над горизонтальной плоскостью.
+10. Два прямоугольных тела, упругий удар, упругое отражение от границ окна.
+11. Плавающее тело (параллелепипед), сила Архимеда, РК4. Период
+    `T = 2π√(m / (ρ g S))`.
+12. Цилиндр в желобе: `θ'' = -g sinθ / ((R-r)(1 + I/(mr²)))`, качение без проскальзывания.
+13. Шарик в треугольнике, отражение от сторон по внутренним нормалям.
+14. Колесо с четырьмя спицами. Масса сосредоточена в ободе (`I = mR²`),
+    остальное как в задании 9.
